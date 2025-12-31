@@ -1,0 +1,125 @@
+/* ======== RESET ======== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ======== BASE ======== */
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background: linear-gradient(135deg, #ffe6f3, #ffcde6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  color: #6b063a;
+  overflow: hidden;
+}
+
+/* ======== LOVE FLOATING ======== */
+body::before {
+  content: "💖 💘 💗 💕 💓";
+  position: absolute;
+  font-size: 40px;
+  width: 100%;
+  top: 10%;
+  text-align: center;
+  animation: float 3s ease-in-out infinite alternate;
+  opacity: 0.9;
+}
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(15px);
+  }
+}
+
+/* ======== CARD GLASS ======== */
+.card {
+  width: 360px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 32px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.6s ease;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ======== FORM / INPUT ======== */
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid #ff9acb;
+  outline: none;
+  margin-top: 14px;
+  font-size: 16px;
+  text-align: center;
+}
+input:focus {
+  border-color: #ff5aa5;
+  background: #fff7fc;
+}
+
+/* ======== BUTTON ======== */
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  margin-top: 14px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+  font-weight: 600;
+}
+button:hover {
+  transform: scale(1.05);
+}
+
+.btn-no {
+  background: #ffe2e7;
+  color: #c90032;
+}
+.btn-yes {
+  background: #ff5aa5;
+  color: white;
+}
+
+.error {
+  display: none;
+  color: #c90032;
+  margin-top: 8px;
+}
+
+/* ======== SURAT / PESAN ======== */
+.surat {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #6b063a;
+  text-align: center;
+}
+
+.lock {
+  color: #6b063a;
+  font-weight: 600;
+  font-size: 22px;
+  padding: 20px;
+  text-shadow: 0 0 3px rgba(255, 255, 255, 0.4);
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pilih Jawabanmu 💖</title>
+
+    <!-- 🔒 CEK & BLOK Akses Ulang -->
+    <script>
+      if (localStorage.getItem("pilihanAyang") === "true") {
+        window.location.replace("locked.html");
+      }
+
+      // 🚫 Blok tombol BACK
+      history.pushState(null, "", location.href);
+      window.onpopstate = () => history.go(1);
+    </script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #ffe6f3, #ffd6ec);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: #6b063a;
+        overflow: hidden;
+      }
+      body::before {
+        content: "💖 💘 💗 💕 💓";
+        position: absolute;
+        width: 100%;
+        top: 10%;
+        font-size: 42px;
+        animation: float 3s ease-in-out infinite alternate;
+        opacity: 0.9;
+      }
+      @keyframes float {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(15px);
+        }
+      }
+      .card {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(10px);
+        width: 80%;
+        max-width: 500px;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        animation: fade 0.6s ease;
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        font-weight: 600;
+        margin-top: 12px;
+        transition: 0.2s;
+      }
+      button:hover {
+        transform: scale(1.05);
+      }
+      .btn-no {
+        background: #ffe2e7;
+        color: #c90032;
+      }
+      .btn-yes {
+        background: linear-gradient(90deg, #ff5aa5, #ff86c1);
+        color: white;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <h2 style="font-size: 26px; margin-bottom: 10px">
+        Jawab jujur ya sayang 💖
+      </h2>
+      <p style="font-size: 15px; margin-bottom: 16px">
+        Masih mau lanjut sama aku, atau sampai sini aja?
+      </p>
+
+      <button class="btn-no" onclick="tidakLanjut()">Tidak lanjut 😔</button>
+      <button class="btn-yes" onclick="lanjut()">Mau lanjut ❤️</button>
+    </div>
+
+    <script>
+      function tidakLanjut() {
+        localStorage.setItem("pilihanAyang", "true");
+        history.replaceState(null, "", location.href);
+        window.location.href = "terimakasih.html";
+      }
+
+      function lanjut() {
+        localStorage.setItem("pilihanAyang", "true");
+        history.replaceState(null, "", location.href);
+        window.location.href = "galeri.html"; // ✔ pindah ke halaman foto satu-satu!
+      }
+    </script>
+  </body>
+</html>

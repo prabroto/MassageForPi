@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Password Akses 💍</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #ffe6f3, #ffd6ec);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: #6b063a;
+        overflow: hidden;
+      }
+
+      /* Floating Love */
+      body::before {
+        content: "💖 💘 💗 💕 💓";
+        position: absolute;
+        top: 10%;
+        width: 100%;
+        font-size: 40px;
+        animation: float 3s ease-in-out infinite alternate;
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(0);
+        }
+        100% {
+          transform: translateY(15px);
+        }
+      }
+
+      /* Card Glass */
+      .card {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(10px);
+        width: 350px;
+        padding: 30px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        animation: fade 0.6s ease;
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Input + Button */
+      input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 2px solid #ff9acb;
+        outline: none;
+        margin-top: 10px;
+        text-align: center;
+        font-size: 16px;
+        background: #fff7fd;
+      }
+      input:focus {
+        border-color: #ff5aa5;
+      }
+
+      /* Tombol */
+      button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 14px;
+        background: linear-gradient(90deg, #ff5aa5, #ff86c1);
+        border: none;
+        color: white;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      button:hover {
+        transform: scale(1.05);
+      }
+
+      /* Error */
+      .error {
+        color: #c90032;
+        font-size: 14px;
+        margin-top: 10px;
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <h2 style="margin-bottom: 10px">Masukkan Tanggal pacaran kita</h2>
+      <input id="pw" type="password" placeholder="" />
+      <button onclick="cekPassword()">Masuk</button>
+      <p id="error" class="error">❌ Password salah, coba lagi ya sayang 🥺</p>
+    </div>
+
+    <script>
+      // Password yang dipakai
+      const PASSWORD = "20122024";
+
+      function cekPassword() {
+        const val = document.getElementById("pw").value;
+
+        if (val === PASSWORD) {
+          window.location.href = "pilihan.html"; // lanjut ke halaman berikut
+        } else {
+          document.getElementById("error").style.display = "block";
+        }
+      }
+    </script>
+  </body>
+</html>
